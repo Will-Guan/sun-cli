@@ -2,7 +2,7 @@
  * Command helpers — eliminate boilerplate in write/read command handlers.
  */
 
-import type { SunKit, SunAPI } from '@bankofai/sun-kit'
+import type { SunKit, SunAPI } from '@sun-protocol/sun-kit'
 import { getKit, getApi, ensureWallet } from './context'
 import {
   output,
@@ -121,9 +121,24 @@ function unwrapApiData(raw: unknown): unknown {
 
 function readPagination(src: unknown): ApiPagination | undefined {
   if (!isPlainObject(src)) return undefined
+  const direct = readPaginationFlat(src)
+  if (direct) return direct
+  // Some SunPump endpoints nest pagination under `pageData` or `metadata`.
+  if (isPlainObject(src.pageData)) {
+    const nested = readPaginationFlat(src.pageData)
+    if (nested) return nested
+  }
+  if (isPlainObject(src.metadata)) {
+    const nested = readPaginationFlat(src.metadata)
+    if (nested) return nested
+  }
+  return undefined
+}
+
+function readPaginationFlat(src: Record<string, unknown>): ApiPagination | undefined {
   const total = (src.total ?? src.totalCount) as number | undefined
   const pageNo = (src.pageNo ?? src.page) as number | undefined
-  const pageSize = src.pageSize as number | undefined
+  const pageSize = (src.pageSize ?? src.size) as number | undefined
   const offset = (src.offset ?? src.next) as string | undefined
   if (
     total === undefined &&
@@ -173,15 +188,15 @@ export interface WriteActionOpts<T> {
 
 export async function writeAction<T>(opts: WriteActionOpts<T>): Promise<void> {
   try {
-    await ensureWallet()
-    const kit = await getKit()
-    const network =
-      typeof opts.summary.Network === 'string' ? String(opts.summary.Network) : undefined
-
     if (_dryRun) {
       output({ dryRun: true, action: opts.title, params: opts.summary })
       return
     }
+
+    await ensureWallet()
+    const kit = await getKit()
+    const network =
+      typeof opts.summary.Network === 'string' ? String(opts.summary.Network) : undefined
 
     printSummary(opts.title, opts.summary)
 
