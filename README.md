@@ -24,11 +24,17 @@
   - [Network](#network)
 - [Command Reference](#command-reference)
   - [Wallet & Portfolio](#wallet--portfolio)
-  - [Price & Discovery](#price--discovery)
+  - [Price](#price)
+  - [Token](#token)
   - [Swap](#swap)
+  - [Pool](#pool)
   - [Liquidity](#liquidity)
-  - [Protocol & History](#protocol--history)
-  - [Generic Contract](#generic-contract)
+  - [Position](#position)
+  - [Pair](#pair)
+  - [Farm](#farm)
+  - [Protocol](#protocol)
+  - [Transaction](#transaction)
+  - [Contract](#contract)
 - [Global Flags](#global-flags)
 - [Output Formats](#output-formats)
 - [Built-In Token Symbols](#built-in-token-symbols)
@@ -242,7 +248,20 @@ sun position tick <poolAddress>
 sun farm positions --owner TYourAddress
 ```
 
-### Price & Discovery
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--page <n>` | Page number | `1` |
+| `--page-size <n>` | Page size | `20` |
+
+### Price
+
+#### `price [token]` (read)
+
+Get token prices from SUN.IO. Accepts a built-in symbol or address.
+
+```bash
+sun price [token] [options]
+```
 
 **Prices:**
 
@@ -266,6 +285,12 @@ sun pool hooks
 sun pair info --token TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t
 sun farm list
 ```
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--protocol <protocol>` | Protocol filter | — |
+| `--page <n>` | Page number | `1` |
+| `--page-size <n>` | Page size | `20` |
 
 ### Swap
 
@@ -321,7 +346,16 @@ sun liquidity v4:collect  --token-id 123
 sun liquidity v4:info     --pm <positionManager> --token-id 123
 ```
 
-### Protocol & History
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--protocol <protocol>` | Protocol filter | — |
+| `--token <tokenAddress>` | Filter by token address | — |
+| `--pool <poolAddress>` | Filter by pool address | — |
+| `--type <type>` | Transaction type: `swap`, `add`, `withdraw` | — |
+| `--start <time>` | Start time (ISO or unix ms) | — |
+| `--end <time>` | End time | — |
+| `--page-size <n>` | Page size | `20` |
+| `--offset <offset>` | Pagination offset | — |
 
 **Protocol-wide analytics:**
 
@@ -337,12 +371,10 @@ sun protocol liq-history    --start 2026-01-01 --end 2026-03-01
 **Per-pool and transaction history:**
 
 ```bash
-sun pool vol-history <poolAddress> --start 2026-01-01 --end 2026-03-01
-sun pool liq-history <poolAddress> --start 2026-01-01 --end 2026-03-01
-sun tx scan --type swap --token TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t --start 2026-01-01
+sun contract read TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t balanceOf --args '["TYourAddress"]'
 ```
 
-### Generic Contract
+#### `contract send <address> <functionName>` (write)
 
 Read or write to any TRON smart contract:
 
