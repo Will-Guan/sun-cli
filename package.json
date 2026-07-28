@@ -1,6 +1,6 @@
 {
-  "name": "@bankofai/sun-cli",
-  "version": "1.1.0",
+  "name": "@sun-protocol/sun-cli",
+  "version": "1.2.2",
   "description": "CLI tool for SUN.IO / SUNSWAP on TRON — for humans and AI agents",
   "main": "dist/bin.js",
   "type": "commonjs",
@@ -42,9 +42,13 @@
   },
   "dependencies": {
     "@bankofai/agent-wallet": "^2.3.0",
-    "@bankofai/sun-kit": "^1.1.0",
     "@scure/bip32": "^2.0.1",
     "@scure/bip39": "^2.0.1",
+    "@sun-sdk/api": "0.1.2",
+    "@sun-sdk/chains": "0.1.2",
+    "@sun-sdk/core": "0.1.2",
+    "@sun-sdk/protocols": "0.1.2",
+    "@sun-sdk/runtime": "0.1.2",
     "chalk": "^4.1.2",
     "cli-table3": "^0.6.5",
     "commander": "^12.1.0",
