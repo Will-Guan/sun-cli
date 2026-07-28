@@ -3,7 +3,7 @@ import { getNetwork } from '../lib/context'
 import { readApiAction } from '../lib/command'
 import { formatUsd, formatPct, formatTime } from '../lib/output'
 import { tryResolveTokenAddress } from '../lib/tokens'
-import { TRX_ADDRESS, WTRX_MAINNET, WTRX_NILE } from '@bankofai/sun-kit'
+import { TRX_ADDRESS, WTRX_MAINNET, WTRX_NILE } from '../lib/sdk/constants'
 
 function resolveTokenForPoolQuery(input: string | undefined, network: string): string | undefined {
   if (!input) return undefined
@@ -105,6 +105,7 @@ export function registerPoolCommands(program: Command) {
         errorLabel: 'Failed to fetch top APY pools',
         execute: (api) =>
           api.getTopApyPoolList({
+            protocol: opts.protocol,
             pageNo: parseInt(opts.page),
             pageSize: parseInt(opts.pageSize),
           }),
